@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error de Operación - Conversor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container glassmorphism error-box" style="border-top: 4px solid #ef4444;">
+        <div class="error-icon">
+            <svg viewBox="0 0 24 24" width="80" height="80" stroke="url(#redGrad)" stroke-width="2" fill="none"
+                stroke-linecap="round" stroke-linejoin="round">
+                <defs>
+                    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f87171" />
+                        <stop offset="100%" stop-color="#b91c1c" />
+                    </linearGradient>
+                </defs>
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+        </div>
+        <header>
+            <h1
+                style="background: linear-gradient(to right, #fca5a5, #ef4444); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                Oops! Lo sentimos</h1>
+            <p class="subtitle" style="margin-top:0.5rem;">Se ha interrumpido el proceso de cálculo</p>
+            <div class="error-details">
+                <strong>Detalles del Sistema:</strong>
+                <p>{{ error_message }}</p>
+            </div>
+        </header>
+        <div class="actions center-actions">
+            <a href="/" class="btn-primary"
+                style="background: linear-gradient(135deg, #1f2937 0%, #111827 100%); width: auto; padding-left: 2rem; padding-right: 2rem;">
+                Volver a intentarlo con seguridad
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

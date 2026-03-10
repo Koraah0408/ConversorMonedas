@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - Conversor de Monedas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="result-container glassmorphism">
+        <header>
+            <h1>Éxito en la Conversión</h1>
+            <p class="subtitle">Datos oficiales actualizados por el Banco Central Europeo al {{ calc_date }}</p>
+        </header>
+
+        <!-- Bloque Principal de Resultado Exacto 2 Decimales -->
+        <div class="conversion-summary">
+            <div class="amount-source">{{ amount }} <span class="currency-badge">{{ from_currency }}</span> equivale a:
+            </div>
+            <div class="amount-target">{{ result_amount }} <span class="currency-badge">{{ to_currency }}</span></div>
+            <div class="rate-info">
+                Tasa Unitaria Exacta <br>
+                <strong>1 {{ from_currency }} = {{ unit_rate }} {{ to_currency }}</strong>
+            </div>
+        </div>
+
+        <!-- Matplotlib Chart Renderizado (Base 64) -->
+        <div class="chart-container">
+            <h3 class="section-title">Evolución en los Últimos 30 Días</h3>
+            <p class="section-desc">Histórico del cruce {{ from_currency }}/{{ to_currency }} indicando sus picos
+                operacionales en verde y mínimos en rojo.</p>
+            <div class="img-wrapper">
+                <img src="data:image/png;base64,{{ chart_img }}"
+                    alt="Gráfico generado con Matplotlib de la Evolución de la Divisa" class="chart-img">
+            </div>
+        </div>
+
+        <!-- Estadísticas Calculadas (Extra Requirement) -->
+        <div class="stats-container">
+            <h3 class="section-title">Análisis Estadístico del Período</h3>
+            <div class="table-responsive">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Métrica Analizada</th>
+                            <th>Resultado Calculado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Valor Medio (Promedio)</strong>
+                                <small>Promedio aritmético en 30 días</small>
+                            </td>
+                            <td class="stat-value">{{ stats.mean }} {{ to_currency }}</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Variación Absoluta</strong>
+                                <small>Diferencia numérica total inicio-fin</small>
+                            </td>
+                            <td class="stat-value font-bold {{ 'positive' if stats.abs_var > 0 else 'negative' }}">
+                                {{ "%+g"|format(stats.abs_var) }} {{ to_currency }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Variación Porcentual</strong>
+                                <small>Cambio de ratio relativo</small>
+                            </td>
+                            <td class="stat-value font-bold {{ 'positive' if stats.pct_var > 0 else 'negative' }}">
+                                {{ "%+g"|format(stats.pct_var) }}%
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="actions center-actions">
+            <a href="/" class="btn-primary">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Realizar otra conversión
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
